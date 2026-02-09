@@ -1,0 +1,124 @@
+:root{
+  --primary:#0f62fe;
+  --accent:#06b6d4;
+  --bg:#f7fbff;
+  --card:#ffffff;
+  --muted:#64748b;
+  --text:#0f172a;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:"Segoe UI",Tajawal,system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;direction:rtl}
+.container{max-width:1100px;margin:0 auto;padding:0 1rem}
+
+nav{background:var(--card);padding:1rem .75rem;display:flex;align-items:center;justify-content:space-between;box-shadow:0 2px 8px rgba(15,23,42,0.06)}
+nav .logo{color:var(--primary);font-weight:700;font-size:1.25rem}
+nav ul{display:flex;gap:1rem;list-style:none}
+nav a{color:var(--text);text-decoration:none;padding:.25rem .5rem;border-radius:6px}
+nav a:hover{background:rgba(15,98,254,0.06);color:var(--primary)}
+
+.hero{padding:4rem 1rem;background:linear-gradient(90deg,rgba(15,98,254,0.06),transparent)}
+.hero-inner{text-align:center;max-width:840px;margin:0 auto}
+.hero h1{font-size:2rem;margin-bottom:0.5rem}
+.hero p{color:var(--muted);margin-bottom:1.2rem}
+.hero-cta{display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-block;padding:.7rem 1.1rem;border-radius:8px;font-weight:600;text-decoration:none}
+.btn.primary{background:var(--primary);color:#fff}
+.btn.ghost{background:transparent;border:1px solid rgba(15,23,42,0.06);color:var(--text)}
+
+.services{padding:3rem 1rem}
+.services h2{text-align:center;margin-bottom:1.5rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem}
+.card{background:var(--card);padding:1.25rem;border-radius:10px;box-shadow:0 6px 18px rgba(2,6,23,0.04);text-align:center}
+.card h3{margin-bottom:.5rem}
+.card p{color:var(--muted);font-size:.95rem}
+
+.screenshots{margin-top:1.25rem}
+.shots{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+.shot{width:180px;height:340px;border-radius:16px;background:linear-gradient(180deg,#fff,#f1f5f9);display:flex;align-items:center;justify-content:center;color:var(--muted);box-shadow:0 8px 30px rgba(2,6,23,0.06)}
+
+.shot-img{width:180px;height:340px;border-radius:16px;object-fit:cover;display:block;box-shadow:0 8px 30px rgba(2,6,23,0.06)}
+
+.download{padding:3rem 1rem;background:linear-gradient(180deg,rgba(6,182,212,0.04),transparent)}
+.download .container{text-align:center}
+
+/* Announcement card styles */
+.announcement{background:linear-gradient(180deg,#fffef6,#fff);border-left:4px solid var(--primary);padding:1rem 1.25rem;margin:1.25rem 0;border-radius:10px;color:var(--text)}
+.announcement h3{margin:0 0 .5rem;font-size:1.1rem}
+.announcement p{color:var(--muted);margin:.4rem 0}
+.announcement a{color:var(--primary);text-decoration:underline}
+.announcement ul{margin:.4rem 0 0 1.1rem;color:var(--muted)}
+
+footer{background:transparent;color:var(--muted);padding:1rem;text-align:center}
+.footer-inner{display:block}
+.footer-inner a{color:var(--primary);text-decoration:none}
+
+@media(max-width:680px){
+  .hero h1{font-size:1.5rem}
+  .shot{width:140px;height:260px}
+  .shot-img{width:140px;height:260px}
+  .footer-inner{flex-direction:column;align-items:flex-start}
+}
+
+/* Navigation hamburger (three bars) */
+nav{position:relative}
+.nav-hamburger{position:absolute;top:50%;right:1rem;transform:translateY(-50%);width:44px;height:44px;border:0;background:transparent;display:flex;flex-direction:column;justify-content:center;gap:5px;padding:6px;border-radius:8px;cursor:pointer}
+.nav-hamburger span{display:block;height:3px;background:var(--text);border-radius:3px;width:22px}
+.nav-hamburger:focus{outline:2px solid rgba(15,98,254,0.12)}
+
+/* Drawer (side panel) */
+.drawer-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.45);z-index:9998;opacity:0;visibility:hidden;transition:opacity .18s ease,visibility .18s}
+.drawer-overlay.show{opacity:1;visibility:visible}
+.side-drawer{position:fixed;top:0;right:-360px;width:320px;max-width:86vw;height:100%;background:var(--card);z-index:9999;box-shadow:-12px 0 40px rgba(2,6,23,0.08);transition:right .28s ease;padding:1rem;display:flex;flex-direction:column}
+.side-drawer.open{right:0}
+.drawer-header{display:flex;justify-content:space-between;align-items:center;padding-bottom:.5rem;border-bottom:1px solid rgba(2,6,23,0.04)}
+.drawer-header h4{margin:0;font-size:1.05rem}
+.drawer-close{background:transparent;border:0;font-size:1.6rem;line-height:1;cursor:pointer}
+.drawer-nav{display:flex;flex-direction:column;gap:.6rem;margin-top:1rem}
+.drawer-nav a{padding:.6rem .8rem;border-radius:8px;color:var(--text);text-decoration:none;background:transparent}
+.drawer-nav a:hover{background:rgba(15,23,42,0.04)}
+
+@media(max-width:480px){
+  .nav-hamburger{right:.6rem;width:40px;height:40px}
+  .nav-hamburger span{width:18px}
+}
+
+/* WhatsApp floating button */
+.whatsapp-fab{
+  position:fixed;
+  bottom:22px;
+  left:22px; /* left side because RTL; keeps it reachable with thumb */
+  width:56px;
+  height:56px;
+  background:#25D366;
+  border-radius:50%;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  box-shadow:0 8px 24px rgba(37,211,102,0.24);
+  text-decoration:none;
+  z-index:9999;
+  transition:transform .15s ease,box-shadow .15s ease;
+}
+.whatsapp-fab:hover{transform:translateY(-4px);box-shadow:0 12px 30px rgba(37,211,102,0.28)}
+.whatsapp-fab svg{display:block}
+
+@media(max-width:600px){
+  .whatsapp-fab{width:50px;height:50px;bottom:16px;left:16px}
+}
+
+/* Contact panel styles */
+.contact-panel{background:transparent;padding:1.25rem 0;border-top:1px solid rgba(15,23,42,0.06);margin-top:1.25rem}
+.contact-title{font-size:1.1rem;margin-bottom:.6rem;color:var(--text);text-align:right}
+.contact-actions{display:flex;gap:.75rem;justify-content:flex-start;align-items:center}
+.contact-btn{display:inline-flex;gap:.6rem;align-items:center;padding:.6rem .9rem;border-radius:10px;color:#fff;text-decoration:none;font-weight:600}
+.contact-btn svg{flex:0 0 auto}
+.contact-btn span{display:inline-block}
+.contact-btn.whatsapp{background:#25D366}
+.contact-btn.email{background:#374151}
+
+@media(max-width:680px){
+  .contact-actions{flex-direction:column;align-items:stretch}
+  .contact-btn{justify-content:center}
+}
